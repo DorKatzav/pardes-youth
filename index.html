@@ -172,6 +172,7 @@ figcaption{text-align:center;font-size:14px;font-weight:500;margin-top:10px}
 .scr label{font-size:13px;color:#5d6a70;display:block;margin-bottom:2px}
 .post{aspect-ratio:1;border-radius:6px;background:var(--c);color:#fff;padding:14px;display:flex;flex-direction:column;gap:6px;overflow:hidden;flex:none}
 .qrp .chip{background:rgba(255,255,255,.6)}.qrp .chip.on{background:#1d1a10;color:#fff}
+.seg{display:none}
 .stepper{display:flex;align-items:center;gap:10px}
 .stepper button{width:32px;height:32px;border-radius:50%;background:#e7ecee;font-weight:700;text-align:center}
 
@@ -186,6 +187,13 @@ figcaption{text-align:center;font-size:14px;font-weight:500;margin-top:10px}
 }
 @media(max-width:600px){
  .pair{flex-direction:column;align-items:center;gap:24px}
+ .seg{display:flex;gap:4px;padding:4px;margin:0 auto 16px;max-width:360px;border-radius:99px;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--line)}
+ .seg button{flex:1;min-height:44px;border:0;border-radius:99px;background:transparent;color:var(--ink);font:inherit;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+ .seg button[aria-pressed=true]{background:var(--c);color:var(--on,#fff)}
+ .seg i{display:none;font-style:normal;font-size:12px;font-weight:700;background:#d9342b;color:#fff;border-radius:99px;padding:1px 8px;animation:up .25s}
+ .seg button.ping i{display:inline-block}
+ .pair[data-v=u] #ft,.pair[data-v=t] #fu{display:none}
+ .pair figcaption{display:none}
  .pair .ph{width:min(300px,88%)}
  .flow{grid-template-columns:minmax(0,1fr);gap:12px}
  .flow li{flex-direction:row;align-items:center;padding:16px}
@@ -533,7 +541,8 @@ function proj(p){
 <span class="tag">הצעה ${i+1} מתוך ${P.length}</span><h1>${p.name}</h1><p class="lead">${p.short}</p>
 <div class="kp"><div><b><span class="num">${p.hrs[0]}–${p.hrs[1]}</span></b><span>שעות עבודה משוערות</span></div><div><b>${CX[p.cx]}</b><span>מורכבות ${dots(p.cx)}</span></div></div></div>
 <div id="proto"><div class="hint"><p>${p.hint}</p><button type="button" class="rst" data-a="reset">איפוס ההדגמה</button></div>
-<div class="pair"><figure class="ph"><div id="pu"></div><figcaption>${p.roles[0]}</figcaption></figure><figure class="ph"><div id="pt"></div><figcaption>${p.roles[1]}</figcaption></figure></div>
+<div class="seg" role="group" aria-label="איזה מסך להציג"><button type="button" data-seg="u" aria-pressed="true">${p.roles[0]}<i>השתנה</i></button><button type="button" data-seg="t" aria-pressed="false">${p.roles[1]}<i>השתנה</i></button></div>
+<div class="pair" data-v="u"><figure class="ph" id="fu"><div id="pu"></div><figcaption>${p.roles[0]}</figcaption></figure><figure class="ph" id="ft"><div id="pt"></div><figcaption>${p.roles[1]}</figcaption></figure></div>
 <p class="sample">אב-טיפוס להדגמה. השמות, המספרים וההטבות לדוגמה.</p></div></div></section>
 <section class="band"><div class="wrap"><div class="sh"><h2>איך זה עובד</h2><p>המסלול מהרגע הראשון ועד שהצוות רואה נתונים.</p></div>
 <ol class="flow">${p.steps.map((x,i)=>`<li><span class="n">${i+1}</span><p>${x}</p></li>`).join('')}</ol></div></section>
@@ -552,13 +561,17 @@ function proj(p){
 <section class="band"><div class="wrap pnav"><a href="#${pr.id}"><small>הקודמת</small><b>${pr.name}</b></a><a class="nx" href="#${nx.id}"><small>הבאה</small><b>${nx.name}</b></a></div></section></div>`;
 }
 
+function ping(){const pr=document.querySelector('.pair');if(!pr)return;const v=pr.dataset.v,o=v=='u'?'t':'u';
+ if((o=='t'&&st.tt)||(o=='u'&&st.tu))document.querySelector(`[data-seg="${o}"]`).classList.add('ping')}
 el.addEventListener('click',e=>{
+ const sg=e.target.closest('[data-seg]');
+ if(sg){const v=sg.dataset.seg;document.querySelector('.pair').dataset.v=v;document.querySelectorAll('[data-seg]').forEach(x=>{const on=x.dataset.seg==v;x.setAttribute('aria-pressed',on);if(on)x.classList.remove('ping')});return}
  const b=e.target.closest('[data-a]');if(!b||!cur||!b.closest('#proto')||b.disabled)return;
  const a=b.dataset.a,x=b.dataset.x;st.tu=st.tt='';
- if(a=='reset')st=cur.init();else cur.act(st,a,x);
- draw();
+ if(a=='reset'){st=cur.init();document.querySelectorAll('[data-seg]').forEach(x=>x.classList.remove('ping'))}else cur.act(st,a,x);
+ draw();ping();
 });
-el.addEventListener('input',e=>{const f=e.target.dataset&&e.target.dataset.f;if(!f||!cur)return;st[f]=e.target.value;st.tu=st.tt='';draw('u')});
+el.addEventListener('input',e=>{const f=e.target.dataset&&e.target.dataset.f;if(!f||!cur)return;st[f]=e.target.value;st.tu=st.tt='';draw('u');st.tu='עודכן';ping();st.tu=''});
 
 function route(){
  const h=(location.hash||'#home').slice(1),p=P.find(x=>x.id==h);
