@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מה אפשר לבנות למרכז הצעירים</title>
+<meta name="claude:search" content="הצעת פרויקטים דיגיטליים למרכז צעירים, עם אב-טיפוס שאפשר ללחוץ עליו לכל הצעה: שני מסכי טלפון שמשפיעים זה על זה, איך זה עובד, שלבים, מדדים, היקף עבודה ושאלות פתוחות. חוברת הצעה בעברית מימין לשמאל.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1a20);
+--ink:light-dark(#15191b,#eef3f5);
+--mute:light-dark(#4b5961,#a7b6bd);
+--sky:light-dark(#dcf0fa,#12303c);
+--line:light-dark(#e1e7ea,#26363e);
+--card:light-dark(#f4f7f8,#16262f);
+--acc:light-dark(#d9532a,#ff8a5c);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:clamp(24px,3vw,34px)}
+h3{font-size:19px;font-weight:700}
+p,ul,figure{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.num{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px) 6px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;line-height:1.2}
+.brand small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.top .who{margin-inline-start:auto;font-size:13px;color:var(--mute);text-align:end}
+nav{display:flex;gap:8px;padding:4px max(5vw,16px) 10px;overflow-x:auto;scrollbar-width:thin}
+nav a{flex:none;text-decoration:none;padding:0 14px;border-radius:99px;font-size:14px;border:1.5px solid var(--line);min-height:40px;display:flex;align-items:center;gap:8px}
+nav a i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* home */
+.hero{background:var(--sky)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lead{font-size:clamp(17px,1.6vw,20px);margin-top:18px;max-width:34em}
+.by{margin-top:22px;font-size:14px;color:var(--mute)}
+.cta{display:inline-flex;align-items:center;gap:8px;margin-top:22px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;padding:0 22px;min-height:48px;border-radius:99px}
+.stage{position:relative;height:clamp(400px,46vw,610px);pointer-events:none}
+.stage .ph{position:absolute;width:min(42%,250px)}
+.stage .ph:nth-child(1){inset-inline-start:0;top:8%;transform:rotate(4deg)}
+.stage .ph:nth-child(2){inset-inline-start:29%;top:0;z-index:2}
+.stage .ph:nth-child(3){inset-inline-end:0;top:10%;transform:rotate(-4deg)}
+
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:32px}
+.fig{text-align:center;padding:22px 16px;border-radius:18px;background:var(--card)}
+.fig b{display:block;font-size:clamp(40px,4.6vw,60px);font-weight:800;line-height:1;color:var(--acc)}
+.fig span.t{display:block;margin-top:12px;font-size:15px;color:var(--mute);max-width:18em;margin-inline:auto}
+.note{margin-top:28px;padding:16px 20px;border-radius:14px;background:var(--card);font-size:16px}
+.note b{color:var(--acc)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin-top:28px}
+.pc{display:flex;flex-direction:column;text-decoration:none;border-radius:18px;overflow:hidden;background:var(--card);transition:transform .15s}
+.pc:hover{transform:translateY(-3px)}
+.pc .hd{background:var(--c);color:var(--on,#fff);padding:20px;min-height:110px;display:flex;align-items:flex-end}
+.pc .hd h3{font-size:22px}
+.pc .bd{padding:16px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.pc .bd p{font-size:15px;color:var(--mute)}
+.meta{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:14px;margin-top:auto}
+.dots{display:inline-flex;gap:4px;vertical-align:middle;margin-inline-start:6px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--ink)}
+
+/* project page */
+.phero{background:var(--tint)}
+.phero>.wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.tag{display:inline-flex;align-items:center;background:var(--c);color:var(--on,#fff);border-radius:99px;padding:4px 14px;font-size:14px;font-weight:500;margin-bottom:16px}
+.kp{display:flex;gap:28px;flex-wrap:wrap;margin-top:24px}
+.kp div b{display:block;font-size:30px;font-weight:800;line-height:1.15}
+.kp div span{font-size:14px;color:var(--mute)}
+.hint{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;font-size:15px}
+.hint p{max-width:30em}
+.rst{min-height:40px;padding:0 16px;border-radius:99px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;font-size:14px}
+.pair{display:flex;gap:clamp(12px,2.4vw,28px);justify-content:center;align-items:flex-start}
+.pair .ph{width:min(48%,290px)}
+figcaption{text-align:center;font-size:14px;font-weight:500;margin-top:10px}
+.sample{text-align:center;font-size:13px;color:var(--mute);margin-top:12px}
+
+.sh{margin-bottom:22px}.sh p{color:var(--mute);margin-top:8px;font-size:17px}
+.flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.flow li{background:var(--card);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px;position:relative}
+.flow li:not(:last-child)::after{content:"←";position:absolute;inset-inline-end:-17px;top:26px;font-size:16px;color:var(--mute);z-index:1}
+.flow .n{width:38px;height:38px;border-radius:50%;background:var(--c);color:var(--on,#fff);font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center}
+.box{border-radius:18px;padding:22px 24px;background:var(--card);display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.box>*{width:100%}.box>.pill{width:auto}
+.box h3{font-size:19px}
+.box.after{background:var(--tint);box-shadow:inset 0 0 0 2px var(--c)}
+.pill{display:inline-flex;border-radius:99px;padding:3px 12px;font-size:13px;font-weight:700;background:var(--line);color:var(--ink)}
+.after .pill,.pill.pc1{background:var(--c);color:var(--on,#fff)}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);gap:14px;align-items:stretch}
+.arw{align-self:center;width:46px;height:46px;border-radius:50%;background:var(--c);color:var(--on,#fff);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.list.ck li::before{content:"✓";width:auto;height:auto;background:none;color:var(--c);font-weight:800;margin-top:0}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.list{list-style:none;padding:0;display:grid;gap:10px}
+.list li{display:flex;gap:12px;align-items:flex-start}
+.list li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--c);margin-top:8px}
+.now li::before{background:var(--mute)}
+.ph2 li::before{background:transparent;box-shadow:inset 0 0 0 2px var(--c)}
+.eff{display:grid;gap:12px}
+.eff .r{display:grid;grid-template-columns:9em minmax(0,1fr) 4.5em;gap:12px;align-items:center;font-size:15px}
+.eff .t{height:14px;background:var(--bg);border-radius:99px;overflow:hidden}
+.eff .t i{display:block;height:100%;background:var(--c);border-radius:99px}
+.eff .r>span:last-child{text-align:end;font-weight:500}
+.total{margin-top:14px;font-size:15px;color:var(--mute)}
+.qs{display:grid;gap:10px}
+.qs p{padding:14px 18px;border-radius:12px;background:var(--bg);border-inline-start:4px solid var(--c)}
+.pnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pnav a{text-decoration:none;display:flex;flex-direction:column;padding:14px 18px;border-radius:14px;background:var(--card);min-width:min(260px,100%);flex:1}
+.pnav a small{color:var(--mute);font-size:13px}
+.pnav a b{font-size:17px}
+.pnav a.nx{text-align:end}
+
+/* phone + app screens (always light, like a real app) */
+.phone{aspect-ratio:9/19;border-radius:36px;padding:8px;background:#101314;box-shadow:0 18px 40px -18px rgba(0,0,0,.45),inset 0 0 0 1.5px #3a4044}
+.scr{height:100%;border-radius:29px;overflow:hidden;background:#fff;color:#15191b;font-size:13px;line-height:1.35;display:flex;flex-direction:column;position:relative;color-scheme:light}
+.scr button{font:inherit;border:0;cursor:pointer;color:inherit;background:none;padding:0;text-align:inherit}
+.sb{display:flex;justify-content:space-between;padding:10px 18px 4px;font-size:13px;font-weight:500;direction:ltr;flex:none}
+.ah{padding:6px 14px 10px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #eef1f2;flex:none}
+.ah b{font-size:15px;display:block}
+.ah small{display:block;color:#5d6a70;font-size:13px}
+.ah .back{margin-inline-start:auto;font-size:13px;font-weight:700;color:#5d6a70;padding:6px 8px}
+.bd2{padding:12px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;scrollbar-width:none;flex:1}
+.bd2::-webkit-scrollbar{display:none}
+.k{background:#f3f6f7;border-radius:12px;padding:10px 12px}
+.k b{display:block;font-size:14px}
+.k small{color:#5d6a70;font-size:13px;display:block}
+.row2{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.scr .pb{display:inline-flex;align-items:center;justify-content:center;border-radius:99px;padding:0 12px;min-height:32px;font-size:13px;font-weight:700;background:var(--c);color:var(--on,#fff);white-space:nowrap;flex:none}
+.scr .pb.gh{background:#e7ecee;color:#3c474c}
+.scr .pb.ok2{background:#e5f4e3;color:#2e6b24}
+.scr .wide{display:flex;align-items:center;justify-content:center;border-radius:12px;min-height:44px;font-weight:700;background:var(--c);color:var(--on,#fff);font-size:14px;width:100%;text-align:center}
+.scr .wide.gh{background:#eef2f3;color:#15191b}
+.scr .wide:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.scr .chip{border-radius:99px;padding:0 12px;min-height:30px;display:inline-flex;align-items:center;background:#eef2f3;font-size:13px}
+.scr .chip.on{background:var(--c);color:var(--on,#fff);font-weight:700}
+.mbar{height:6px;background:#e7ecee;border-radius:99px;overflow:hidden;margin-top:6px}
+.mbar i{display:block;height:100%;background:var(--c);transition:width .25s}
+.chk{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #eef1f2;width:100%}
+.chk i{width:20px;height:20px;border-radius:6px;border:1.5px solid #b9c3c7;flex:none;display:flex;align-items:center;justify-content:center}
+.chk i.on{background:var(--c);border-color:var(--c)}
+.new{background:#fff6d6;border-radius:8px;padding-inline:6px}
+.qr{background:#fff;padding:10px;border-radius:12px;box-shadow:0 0 0 1px #e4e9eb;align-self:center;line-height:0}
+.ok{width:56px;height:56px;border-radius:50%;background:var(--c);display:flex;align-items:center;justify-content:center;align-self:center;flex:none}
+.ok.bad{background:#d64545}
+.wa{background:#efe9e0;flex:1;padding:10px;display:flex;flex-direction:column;gap:8px;overflow-y:auto}
+.bub{background:#fff;border-radius:10px;padding:8px 10px;max-width:88%;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.bub.me{background:#d9fdd3;align-self:flex-end}
+.tile{aspect-ratio:1;border-radius:4px;background:var(--c);color:var(--on,#fff);padding:6px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:700;font-size:13px;line-height:1.15;overflow:hidden}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.sw{width:42px;height:26px;border-radius:99px;background:#c9d2d6;display:flex;align-items:center;padding:3px;flex:none;transition:background .2s}
+.sw::after{content:"";width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.sw.on{background:var(--c);justify-content:flex-end}
+.toast{position:absolute;inset-inline:10px;bottom:12px;background:#15191b;color:#fff;border-radius:12px;padding:10px 12px;font-size:13px;z-index:3;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(10px);opacity:0}}
+.scr input{width:100%;font-size:16px;padding:8px 10px;border:1.5px solid #d5dde0;border-radius:10px;background:#fff;color:#15191b}
+.scr label{font-size:13px;color:#5d6a70;display:block;margin-bottom:2px}
+.post{aspect-ratio:1;border-radius:6px;background:var(--c);color:#fff;padding:14px;display:flex;flex-direction:column;gap:6px;overflow:hidden;flex:none}
+.qrp .chip{background:rgba(255,255,255,.6)}.qrp .chip.on{background:#1d1a10;color:#fff}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:32px;height:32px;border-radius:50%;background:#e7ecee;font-weight:700;text-align:center}
+
+@media(max-width:900px){
+ .hero .wrap,.phero>.wrap,.cols,.road,.ba{grid-template-columns:minmax(0,1fr)}
+ .arw{justify-self:center;transform:rotate(-90deg)}
+ .figs{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .flow li::after{display:none}
+ .top .who{display:none}
+ .stage{height:auto;aspect-ratio:1/1.02;width:100%;max-width:600px;margin-inline:auto}
+}
+@media(max-width:600px){
+ .pair{flex-direction:column;align-items:center;gap:24px}
+ .pair .ph{width:min(300px,88%)}
+ .flow{grid-template-columns:minmax(0,1fr);gap:12px}
+ .flow li{flex-direction:row;align-items:center;padding:16px}
+ .flow .n{flex:none}
+ .box{padding:18px}
+ .fig{padding:18px 10px}
+ .stage{aspect-ratio:auto;height:calc((100vw - 32px)*1.45)}
+ .stage .ph{width:62%}
+ .stage .ph:nth-child(1){display:none}
+ .stage .ph:nth-child(2){inset-inline-start:0}
+ .stage .ph:nth-child(3){top:6%}
+ .eff .r{grid-template-columns:7.5em minmax(0,1fr) 4em}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <a class="brand" href="#home">
+   <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="18" y="20" width="4" height="17" rx="2" fill="#7a5230"/><path d="M20 30 L13 24 M20 27 L27 22" stroke="#7a5230" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17" r="8" fill="#58b3e2"/><circle cx="27" cy="13" r="9" fill="#8dc63f"/><circle cx="19" cy="8" r="6" fill="#f4c542"/></svg>
+   <span>הפרדס · מרכז הצעירים<small>הצעות לפיתוח דיגיטלי</small></span>
+  </a>
+  <div class="who">דור קצב<br>דצמבר 2026</div>
+ </div>
+ <nav id="nav" aria-label="הצעות"></nav>
+</header>
+<main id="app"></main>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const logo=(s=28)=>`<svg width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true"><rect x="18" y="20" width="4" height="17" rx="2" fill="#7a5230"/><circle cx="12" cy="17" r="8" fill="#58b3e2"/><circle cx="27" cy="13" r="9" fill="#8dc63f"/><circle cx="19" cy="8" r="6" fill="#f4c542"/></svg>`;
+const tick=(s=28)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const cross=`<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`;
+function qr(seed,size=120){
+ const n=25;let s=seed*9301+49297;const r=()=>(s=(s*9301+49297)%233280)/233280;
+ let d='';const f=(x,y)=>(x<8&&y<8)||(x>n-9&&y<8)||(x<8&&y>n-9);
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){if(f(x,y))continue;if(r()>.52)d+=`M${x} ${y}h1v1h-1z`}
+ const fp=(x,y)=>`<rect x="${x+.5}" y="${y+.5}" width="6" height="6" fill="none" stroke="#15191b"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#15191b"/>`;
+ return `<svg width="${size}" height="${size}" viewBox="0 0 ${n} ${n}" role="img" aria-label="קוד QR לדוגמה"><path d="${d}" fill="#15191b"/>${fp(0,0)}${fp(n-7,0)}${fp(0,n-7)}</svg>`;
+}
+const B=(a,x,label,cls='pb',dis)=>`<button type="button" class="${cls}" data-a="${a}" data-x="${x??''}"${dis?' disabled':''}>${label}</button>`;
+const ah=(t,s,back)=>`<div class="ah">${logo(26)}<div><b>${t}</b><small>${s}</small></div>${back?B(back,'','חזרה','back'):''}</div>`;
+const sbar=`<div class="sb"><span>9:41</span><span>5G ▮▮▮</span></div>`;
+const frame=(inner,toast)=>`<div class="phone"><div class="scr">${sbar}${inner}${toast?`<div class="toast" role="status">${toast}</div>`:''}</div></div>`;
+const NAMES=['נועה כ.','עומר ל.','יעל ש.','איתן ב.','שירה מ.','דניאל ר.','תמר א.','אורי ג.','מאיה ד.','גיא ה.'];
+const ME='רוני ב.';
+
+const P=[
+/* ---------------- HUB ---------------- */
+{id:'hub',c:'#e86b3f',tint:'light-dark(#fde9e1,#3a2219)',name:'דף בית אחד לכל הפרדס',
+short:'קישור אחד לביו ולוואטסאפ, שמרכז הכול: אירועים, קבוצות, מתחם עבודה וצוות.',
+roles:['הדף שהצעירים רואים','עריכה של הצוות'],hint:'כבו או הוסיפו כפתור במסך הצוות, ותראו את הדף משתנה. לחצו על "קבוצות הוואטסאפ" בדף.',
+now:['הביו באינסטגרם מפנה לקבוצת וואטסאפ אחת.','רשימת 8 קבוצות הוואטסאפ מופיעה רק בתוך כרטיס בדף הקוינג.','פרטי הצוות, מתחם העבודה ומרכז כורש מופיעים בקוינג כאילו היו אירועים.'],
+steps:['צעיר לוחץ על הקישור בביו או בהודעה בקבוצה.','רואה בדף אחד את כל מה שיש במרכז.','מצטרף לקבוצה שמתאימה לו, או עובר להרשמה בקוינג.','הצוות משנה כפתורים מהטלפון, בלי לחכות לאף אחד.'],
+build:['דף נייד אחד בכתובת קצרה ובצבעי הפרדס.','כפתור לכל קבוצת וואטסאפ, עם שורת הסבר.','קישור לאירועים ולהרשמה בקוינג, בלי לשכפל אותם.','מסך עריכה לצוות: הוספה, הסתרה וסידור כפתורים.'],
+p1:['הדף עצמו וכל הקבוצות','מסך עריכה לצוות'],p2:['ספירת לחיצות לכל כפתור','כפתור עונתי לאירוע מיוחד','קוד QR לדף, לשלטים במרכז'],
+metrics:['כמה נכנסים לדף בחודש.','לאילו קבוצות מצטרפים הכי הרבה.'],
+need:['קישורי ההצטרפות לכל הקבוצות.','החלטה על כתובת: דומיין של המועצה או כתובת חינמית.'],
+q:['יש אתר או עמוד במועצה שכדאי לקשר אליו?'],
+hrs:[8,12],cx:1,ph:[['אפיון ותוכן',3],['עיצוב ובנייה',5],['מסך עריכה לצוות',3]],
+init:()=>({v:'home',links:[['אירועים והרשמה',1],['שריון מקום במתחם העבודה',1],['קבוצות הוואטסאפ שלנו',1],['הזמנת חלל במרכז',1],['הכירו את הצוות',1],['בואו להתנדב',0]],added:0,joined:{}}),
+G:[['קבוצת הפרדס','כל מה שקורה במרכז'],['סטודנטים נטו','מלגות, משרות וחלל לימוד'],['יש כיוון לעבודה','דרושים, סדנאות והרצאות'],['מרחב ליזמים up20-30','מפגש שבועי ומרחב עבודה'],['חיילים משוחררים בפרדס','עד חמש שנים מהשחרור'],['חיילים בודדים בפרדס','אירועים, הטבות וזכויות'],['קהילת צעירי הפרדס','תרבות ואמנות'],['גאווה בפרכו״ר','קהילת הלהט״ב']],
+user(s){
+ if(s.v=='groups')return `${ah('הקבוצות שלנו','בחרו קבוצה והצטרפו','home')}<div class="bd2">${this.G.map(([a,b],i)=>`<div class="row2 k" style="padding:8px 10px"><span><b>${a}</b><small>${b}</small></span>${s.joined[i]?`<span class="pb ok2">הצטרפת</span>`:B('join',i,'הצטרפות')}</div>`).join('')}</div>`;
+ const vis=s.links.filter(l=>l[1]);
+ return `<div class="bd2" style="text-align:center;align-items:stretch">${logo(64)}<b style="font-size:17px;margin-top:-4px">הפרדס · מרכז הצעירים</b><small style="color:#5d6a70">פרדס חנה-כרכור · גילאי 18–35</small>
+ ${vis.map((l,i)=>B('open',s.links.indexOf(l),l[0]+(l[0].startsWith('קבוצות')?' · 8':''),'wide'+(i?' gh':''))).join('')}
+ <small style="color:#5d6a70;margin-top:auto;padding-top:6px">המושב 48, כרכור · כורש 7, פרדס חנה</small></div>`;
+},
+staff(s){
+ return `${ah('עריכת הדף','השינויים מופיעים מיד')}<div class="bd2">${s.links.map((l,i)=>`<div class="row2 k" style="padding:8px 10px"><span style="${l[1]?'':'color:#8a979c'}"><b style="font-size:13px">${l[0]}</b><small>${l[1]?'מוצג בדף':'מוסתר'}</small></span><button type="button" class="sw${l[1]?' on':''}" data-a="tog" data-x="${i}" aria-label="הצגה או הסתרה של ${l[0]}" aria-pressed="${!!l[1]}"></button></div>`).join('')}
+ ${s.added?'':B('add','','הוספת כפתור: מסיבת חנוכה','wide')}</div>`;
+},
+act(s,a,x){
+ if(a=='tog'){s.links[x][1]^=1;s.tt=s.links[x][1]?'הכפתור מוצג בדף':'הכפתור הוסתר מהדף'}
+ if(a=='add'){s.links.unshift(['מסיבת חנוכה · הרשמה',1]);s.added=1;s.tt='נוסף כפתור בראש הדף'}
+ if(a=='open'){const t=s.links[x][0];if(t.startsWith('קבוצות'))s.v='groups';else s.tu=`עובר אל: ${t}`}
+ if(a=='home')s.v='home';
+ if(a=='join'){s.joined[x]=1;s.tu=`נפתחה ההצטרפות לקבוצה "${this.G[x][0]}"`}
+}},
+/* ---------------- COWORK ---------------- */
+{id:'cowork',c:'#2f9e96',tint:'light-dark(#ddf3f1,#123533)',name:'שריון מקום במתחם העבודה',
+short:'צעירים בוחרים יום ומקום, והצוות רואה מראש מי מגיע.',
+roles:['הצעיר','הצוות'],hint:'שריינו מקום או בטלו במסך הצעיר, וראו את הרשימה של הצוות מתעדכנת. בצוות אפשר לסמן מי הגיע.',
+now:['מתחם העבודה לעצמאים פתוח שלושה ימים בשבוע, 09:00–14:00.','בימי ב׳ ו-ד׳ בכורש 12 מתאמים בוואטסאפ. ביום ג׳ בכורש 7 מגיעים בלי תיאום.','אין רשימה של מי הגיע ומתי, ואין נתונים לדיווח.'],
+steps:['הצעיר בוחר יום ומבנה, ורואה כמה מקומות נשארו.','משריין מקום, או נכנס לרשימת המתנה כשמלא.','ערב קודם מקבל תזכורת בוואטסאפ, ויכול לבטל בלחיצה.','הצוות רואה מי מגיע, מסמן הגעה ומקבל נתונים לחודש.'],
+build:['שריון וביטול בשתי לחיצות.','מכסת מקומות לכל יום, ורשימת המתנה שמתקדמת לבד.','תזכורת בוואטסאפ ערב קודם.','מסך צוות: נרשמים, סימון הגעה ונתונים חודשיים.'],
+p1:['שריון, ביטול ורשימת המתנה','מסך צוות עם סימון הגעה'],p2:['תזכורות אוטומטיות בוואטסאפ','דוח חודשי למועצה','חלל הלימוד לסטודנטים באותה מערכת'],
+metrics:['כמה צעירים שונים הגיעו בחודש.','כמה מקומות שוריינו ולא נוצלו.'],
+need:['כמה מקומות יש בכל יום ובכל מבנה.','מי מהצוות מקבל את ההתראות.'],
+q:['קבוצת הסטודנטים מזכירה חלל לימוד משותף. להכניס גם אותו לאותה מערכת?'],
+hrs:[12,16],cx:1,ph:[['אפיון',2],['פיתוח',8],['פיילוט של שבועיים',3],['הדרכה',1]],
+init:()=>({sel:0,mine:{},days:[{d:'יום ב׳ 21.12',w:'כורש 12',max:10,ppl:NAMES.slice(0,6),arr:{0:1,1:1,3:1},wait:0},{d:'יום ג׳ 22.12',w:'כורש 7',max:12,ppl:NAMES.slice(6,9),arr:{},wait:0},{d:'יום ד׳ 23.12',w:'כורש 12',max:10,ppl:NAMES.slice(0,10),arr:{},wait:2}]}),
+user(s){
+ return `${ah('מתחם עבודה לעצמאים','שבוע 21–23.12 · 09:00–14:00')}<div class="bd2">${s.days.map((d,i)=>{const t=d.ppl.length,m=s.mine[i];
+ const btn=m=='in'?B('cancel',i,'ביטול','pb gh'):m=='wait'?`<span class="pb gh">ממתין/ה</span>`:t<d.max?B('res',i,'שריון מקום'):B('wait',i,'רשימת המתנה','pb gh');
+ return `<div class="k"><div class="row2"><span><b>${d.d}</b><small>${d.w}</small></span>${btn}</div><div class="mbar"><i style="width:${t/d.max*100}%"></i></div><small>${t<d.max?`נשארו ${d.max-t} מקומות`:`מלא · ${d.wait} ברשימת המתנה`}</small></div>`}).join('')}
+ <div class="chips"><span class="chip">WiFi</span><span class="chip">קפה ותה</span><span class="chip">שקט לעבודה</span></div>
+ ${Object.keys(s.mine).filter(i=>s.mine[i]=='in').map(i=>`<div class="k" style="background:#e3f4f2"><b>שריינת את ${s.days[i].d}</b><small>תזכורת תישלח בוואטסאפ ערב קודם</small></div>`).join('')}</div>`;
+},
+staff(s){
+ const d=s.days[s.sel],arrived=Object.values(d.arr).filter(Boolean).length;
+ return `${ah('מסך צוות','מתחם העבודה')}<div class="bd2"><div class="chips">${s.days.map((x,i)=>B('sel',i,x.d.replace('יום ',''),'chip'+(i==s.sel?' on':''))).join('')}</div>
+ <div class="k"><div class="row2"><b>${d.ppl.length} מתוך ${d.max} · ${d.w}</b><small>הגיעו ${arrived}</small></div><div class="mbar"><i style="width:${d.ppl.length/d.max*100}%"></i></div>${d.wait?`<small>${d.wait} ברשימת המתנה</small>`:''}</div>
+ ${d.ppl.map((n,i)=>`<button type="button" class="chk" data-a="arr" data-x="${i}"><i class="${d.arr[i]?'on':''}">${d.arr[i]?tick(14):''}</i><span style="flex:1" class="${n==ME?'new':''}">${n}${n==ME?' · חדש':''}</span><small style="color:#5d6a70">${d.arr[i]?'הגיע':'טרם'}</small></button>`).join('')}
+ ${B('remind','','תזכורת לכל הנרשמים','wide')}</div>`;
+},
+act(s,a,x){
+ const d=s.days[x];
+ if(a=='res'){d.ppl.push(ME);s.mine[x]='in';s.sel=+x;s.tu=`שריינת מקום ל${d.d}`;s.tt=`${ME} נרשם/ה ל${d.d}`}
+ if(a=='cancel'){d.ppl=d.ppl.filter(n=>n!=ME);delete s.mine[x];s.sel=+x;s.tu='השריון בוטל, המקום התפנה';s.tt=`${ME} ביטל/ה`}
+ if(a=='wait'){d.wait++;s.mine[x]='wait';s.sel=+x;s.tu='נכנסת לרשימת ההמתנה. נעדכן אם יתפנה מקום'}
+ if(a=='sel')s.sel=+x;
+ if(a=='arr'){const D=s.days[s.sel];D.arr[x]=!D.arr[x]}
+ if(a=='remind')s.tt=`נשלחה תזכורת ל-${s.days[s.sel].ppl.length} נרשמים`;
+}},
+/* ---------------- SPACES ---------------- */
+{id:'spaces',c:'#d45d85',tint:'light-dark(#fbe4ec,#3a1a26)',name:'יומן והזמנת חללים',
+short:'יומן אחד לשני המבנים, ובקשת הזמנה שהצוות מאשר בלחיצה.',
+roles:['מי שמבקש חלל','הצוות שמאשר'],hint:'בחרו שעה פנויה, שלחו בקשה, ואשרו או דחו אותה במסך הצוות.',
+now:['יש שני מבנים: המושב 48 בכרכור וכורש 7 בפרדס חנה.','פגישות במרכז כורש נקבעות דרך כפתור הרשמה בקוינג.','אין מקום אחד שבו רואים מה תפוס ומה פנוי.'],
+steps:['מי שצריך חלל רואה יומן של שני המבנים.','בוחר שעה פנויה, מטרה ומספר משתתפים.','הצוות מאשר או דוחה בלחיצה.','המבקש מקבל הודעה, וההזמנה נכנסת ליומן.'],
+build:['יומן שבועי לכל חלל, תפוס ופנוי.','טופס בקשה: חלל, שעות, מטרה ומספר משתתפים.','אישור או דחייה בלחיצה, והודעה למבקש.','חסימת שעות לפעילות קבועה, וכללי שימוש.'],
+p1:['יומן, בקשה ואישור','חסימת פעילות קבועה'],p2:['סנכרון ליומן גוגל של הצוות','תקנון שימוש שמאשרים בהזמנה','דוח ניצול חללים'],
+metrics:['כמה שעות בשבוע כל חלל בשימוש.','כמה זמן עובר מבקשה לאישור.'],
+need:['רשימת החללים בכל מבנה וכמה אנשים נכנסים לכל אחד.','מי רשאי להזמין: רק הצוות, מנחי קבוצות או כל צעיר.','יומן גוגל של הצוות, אם יש, כדי לחבר אותו.'],
+q:['מי מאשר הזמנות, ותוך כמה זמן?'],
+hrs:[20,28],cx:2,ph:[['אפיון',3],['פיתוח',15],['פיילוט',4],['הדרכה',2]],
+init:()=>({room:'k7',v:'cal',f:{i:null,p:0,n:12},rooms:{k7:{n:'כורש 7',sl:[{d:'ב׳ 21.12',h:'18:30–20:00',t:'סדנת תעסוקה',st:'busy'},{d:'ג׳ 22.12',h:'17:30–19:00',t:'קורס פודקאסט',st:'busy'},{d:'ג׳ 22.12',h:'19:30–22:00',st:'free'},{d:'ד׳ 23.12',h:'09:00–14:00',t:'מתחם עבודה',st:'busy'},{d:'ה׳ 24.12',h:'18:00–21:00',st:'free'}]},m48:{n:'המושב 48',sl:[{d:'ב׳ 21.12',h:'19:30–21:30',st:'free'},{d:'ג׳ 22.12',h:'10:00–12:00',t:'פגישות ייעוץ',st:'busy'},{d:'ד׳ 23.12',h:'20:00–22:00',t:'ערב משחקי קופסא',st:'busy'},{d:'ה׳ 24.12',h:'17:00–19:00',st:'free'}]}}}),
+PUR:['מפגש קבוצה','סדנה','פגישה אישית'],
+user(s){
+ const R=s.rooms[s.room];
+ if(s.v=='form'){const x=R.sl[s.f.i];return `${ah('בקשת הזמנה',R.n,'cal')}<div class="bd2"><div class="k"><small>מתי</small><b>${x.d} · ${x.h}</b></div>
+ <div><small style="color:#5d6a70">מטרה</small><div class="chips" style="margin-top:4px">${this.PUR.map((p,i)=>B('pur',i,p,'chip'+(i==s.f.p?' on':''))).join('')}</div></div>
+ <div class="k row2"><span><small>משתתפים</small><b>${s.f.n}</b></span><span class="stepper">${B('n',-1,'−','')}${B('n',1,'+','')}</span></div>
+ <div class="k"><small>מבקש</small><b>${ME}</b></div>${B('send','','שליחת בקשה','wide')}<small style="color:#5d6a70;text-align:center">הצוות מאשר בדרך כלל תוך יום עבודה</small></div>`}
+ return `${ah('יומן חללים','השבוע 21–24.12')}<div class="bd2"><div class="chips">${Object.entries(s.rooms).map(([k,r])=>B('room',k,r.n,'chip'+(k==s.room?' on':''))).join('')}</div>
+ ${R.sl.map((x,i)=>{const sty=x.st=='busy'?'background:#fbe4ec':x.st=='pend'?'background:#fff;border:1.5px dashed #d45d85':x.st=='mine'?'background:#e5f4e3':'background:#fff;border:1.5px dashed #c5cfd3';
+ const r=x.st=='free'?B('req',i,'בקשה'):x.st=='pend'?`<span class="pb gh">ממתין</span>`:x.st=='mine'?`<span class="pb ok2">אושר לך</span>`:'';
+ return `<div class="row2" style="padding:8px 10px;border-radius:10px;${sty}"><span><small style="color:#5d6a70;font-weight:500">${x.d} · ${x.h}</small><b style="display:block;font-size:13px">${x.t||'פנוי'}</b></span>${r}</div>`}).join('')}
+ ${s.msg?`<div class="k" style="background:#fdeaea"><b>${s.msg}</b></div>`:''}</div>`;
+},
+staff(s){
+ const pend=[];Object.entries(s.rooms).forEach(([k,r])=>r.sl.forEach((x,i)=>{if(x.st=='pend')pend.push([k,i,r.n,x])}));
+ const ok=[];Object.values(s.rooms).forEach(r=>r.sl.forEach(x=>{if(x.st=='mine')ok.push([r.n,x])}));
+ return `${ah('אישור הזמנות','צוות המרכז')}<div class="bd2"><b style="font-size:14px">ממתינות לאישור (${pend.length})</b>
+ ${pend.length?pend.map(([k,i,n,x])=>`<div class="k"><b>${x.t} · ${x.by}</b><small>${n} · ${x.d} · ${x.h} · ${x.n} משתתפים</small><div class="row2" style="margin-top:8px;gap:6px">${B('ok',k+'|'+i,'אישור','pb')}${B('no',k+'|'+i,'דחייה','pb gh')}</div></div>`).join(''):`<div class="k" style="text-align:center"><small>אין בקשות. שלחו בקשה מהטלפון השני.</small></div>`}
+ <b style="font-size:14px;margin-top:6px">אושרו השבוע (${ok.length})</b>${ok.map(([n,x])=>`<div class="k" style="background:#e5f4e3"><b>${x.t} · ${x.by}</b><small>${n} · ${x.d} · ${x.h}</small></div>`).join('')}
+ <div class="k"><small>תפוסת השבוע</small>${Object.values(s.rooms).map(r=>{const b=r.sl.filter(x=>x.st=='busy'||x.st=='mine').length;return `<div class="row2" style="margin-top:4px"><span>${r.n}</span><span>${b} מתוך ${r.sl.length}</span></div><div class="mbar"><i style="width:${b/r.sl.length*100}%"></i></div>`}).join('')}</div></div>`;
+},
+act(s,a,x){
+ s.msg='';
+ if(a=='room')s.room=x;
+ if(a=='req'){s.f={i:+x,p:0,n:12};s.v='form'}
+ if(a=='cal')s.v='cal';
+ if(a=='pur')s.f.p=+x;
+ if(a=='n')s.f.n=Math.max(1,Math.min(40,s.f.n+ +x));
+ if(a=='send'){const sl=s.rooms[s.room].sl[s.f.i];Object.assign(sl,{st:'pend',t:this.PUR[s.f.p],by:ME,n:s.f.n});s.v='cal';s.tu='הבקשה נשלחה לצוות';s.tt='בקשה חדשה ממתינה לאישור'}
+ if(a=='ok'||a=='no'){const [k,i]=x.split('|');const sl=s.rooms[k].sl[i];
+  if(a=='ok'){sl.st='mine';s.tt='אושר. נשלחה הודעה למבקש';s.tu=`הבקשה שלך ל${sl.d} אושרה`}
+  else{s.msg=`הבקשה ל${sl.d} נדחתה. אפשר לבחור שעה אחרת.`;Object.assign(sl,{st:'free',t:'',by:''});s.tt='הבקשה נדחתה, נשלחה הודעה'}}
+}},
+/* ---------------- QR ---------------- */
+{id:'qr',c:'#e0aa12',on:'#1d1a10',tint:'light-dark(#fdf3d6,#3a3012)',name:'QR לקבוצות: נוכחות ותשלום',
+short:'סריקה אחת בכניסה רושמת נוכחות, ובמפגש בתשלום מעבירה לתשלום.',
+roles:['המשתתף','הצוות והמנחים'],hint:'בחרו קבוצה ולחצו "סריקה". הדוח של הצוות מתעדכן. בסדנת הצילום הסריקה מובילה גם לתשלום.',
+now:['יש קבוצות קבועות: משחקי קופסא, קבוצת להט״ב, קבוצת קריאה, מעגל גברים ועוד.','לא ראיתי רישום נוכחות אחיד בין הקבוצות.','תשלום על סדנאות כבר עובר דרך קוינג, למשל סדנה ב-100 ₪.'],
+steps:['לכל קבוצה יש שלט עם קוד QR קבוע בכניסה.','המשתתף סורק, ומקליד שם רק בפעם הראשונה.','הנוכחות נרשמת, ובמפגש בתשלום נפתח דף התשלום בקוינג.','הצוות והמנחים רואים נוכחות לפי קבוצה וחודש.'],
+build:['קוד QR קבוע לכל קבוצה, להדפסה ולתלייה.','הסריקה רושמת נוכחות, בלי אפליקציה ובלי סיסמה.','דוח חודשי לכל קבוצה ולכל המרכז.','במפגש בתשלום, מעבר לדף התשלום הקיים בקוינג.'],
+p1:['QR לנוכחות לכל קבוצה','דוח חודשי וייצוא לאקסל'],p2:['חיבור לתשלום בקוינג','התראה למנחה כשמשתתף קבוע מפסיק להגיע'],
+metrics:['כמה משתתפים קבועים יש בכל קבוצה.','כמה חדשים מגיעים בכל חודש.'],
+need:['רשימת הקבוצות והמנחים.','החלטה: נוכחות, תשלום או שניהם.'],
+q:['יש קבוצות שמשלמות דמי השתתפות מחוץ לקוינג?','סליקה עצמאית בלי קוינג דורשת ספק סליקה ואישור גזברות. לבדוק את זה?'],
+hrs:[10,16],cx:2,ph:[['אפיון',2],['פיתוח נוכחות',7],['חיבור לתשלום',3],['פיילוט ודוחות',2]],
+init:()=>({g:0,v:'poster',sc:{},grp:[{n:'ערב משחקי קופסא',w:'המושב 48 · 20:00',c:13,m:58,pay:0},{n:'קבוצת להט״ב',w:'המושב 48 · 19:30',c:9,m:37,pay:0},{n:'סדנת צילום',w:'כורש 7 · 18:30',c:7,m:7,pay:100,paid:0}]}),
+user(s){
+ const g=s.grp[s.g];
+ if(s.v=='done')return `${ah(g.n,g.w,'back')}<div class="bd2" style="text-align:center"><div class="ok">${tick()}</div><b style="font-size:17px">נרשמת למפגש, ${ME.split(' ')[0]}</b><small style="color:#5d6a70">אין צורך להירשם שוב בפעם הבאה</small>
+ <div class="k" style="text-align:start"><b>${g.c} משתתפים היום</b><div class="mbar"><i style="width:${Math.min(g.c/20*100,100)}%"></i></div></div>
+ ${g.pay?(g.paid?`<div class="k" style="text-align:start;background:#e5f4e3"><b>שולם · ${g.pay} ₪</b><small>הקבלה נשלחה במייל</small></div>`:`<div class="k" style="text-align:start;background:#fdf3d6"><b>${g.n} · ${g.pay} ₪</b><small>ההרשמה שלך עוד לא שולמה</small><div style="margin-top:8px">${B('pay','','לתשלום בקוינג','wide')}</div></div>`):''}</div>`;
+ return `<div class="bd2 qrp" style="text-align:center;background:var(--c);color:var(--on)"><div class="chips" style="justify-content:center">${s.grp.map((x,i)=>B('g',i,x.n,'chip'+(i==s.g?' on':''))).join('')}</div>
+ <small style="font-weight:500">הפרדס · מרכז הצעירים</small><b style="font-size:20px;line-height:1.15">${g.n}</b><small>סרקו בכניסה לרישום נוכחות</small><div class="qr">${qr(s.g+3,128)}</div>
+ ${B('scan','','סימולציה: סריקה בטלפון','wide gh')}<small>${g.w}</small></div>`;
+},
+staff(s){
+ const mx=Math.max(...s.grp.map(g=>g.m)),tot=s.grp.reduce((a,g)=>a+g.m,0);
+ return `${ah('נוכחות · דצמבר','צוות ומנחים')}<div class="bd2"><div class="k row2"><span><small>סך הכול החודש</small><b style="font-size:20px">${tot}</b></span><span><small>היום</small><b style="font-size:20px">${s.grp.reduce((a,g)=>a+g.c,0)}</b></span></div>
+ ${s.grp.map((g,i)=>`<div class="k"><div class="row2"><b>${g.n}</b><b>${g.m}</b></div><div class="mbar" style="height:8px"><i style="width:${g.m/mx*100}%"></i></div><small>היום ${g.c}${g.pay?` · ${g.paid?'שולם':'ממתין לתשלום'}`:''}${s.sc[i]?' · '+ME+' נרשם/ה עכשיו':''}</small></div>`).join('')}
+ ${B('xls','','ייצוא לאקסל','wide')}</div>`;
+},
+act(s,a,x){
+ const g=s.grp[s.g];
+ if(a=='g')s.g=+x;
+ if(a=='scan'){if(s.sc[s.g])s.tu='כבר נרשמת למפגש הזה';else{g.c++;g.m++;s.sc[s.g]=1;s.tt=`${ME} נרשם/ה ל${g.n}`}s.v='done'}
+ if(a=='back')s.v='poster';
+ if(a=='pay'){g.paid=1;s.tu='התשלום עבר בקוינג';s.tt='התקבל תשלום לסדנת צילום'}
+ if(a=='xls')s.tt='קובץ האקסל מוכן להורדה';
+}},
+/* ---------------- VOLUNTEER ---------------- */
+{id:'volunteer',c:'#5f9e2c',tint:'light-dark(#e8f4dc,#1d3112)',name:'ברוך הבא להתנדבות',
+short:'דף שמגייס מתנדבים, טופס קצר והודעת פתיחה שמקבלת אותם.',
+roles:['המתנדב','רכזת המתנדבים'],hint:'בחרו תפקיד ושלחו. תקבלו הודעת פתיחה, והמתנדב יופיע אצל הרכזת לשיבוץ.',
+now:['לא מצאתי בקוינג או באינסטגרם דרך להצטרף כמתנדב במרכז.','הפרסום עובר בעיקר בקבוצות הוואטסאפ.'],
+steps:['צעיר מגיע לדף מהאינסטגרם או מהקבוצות.','בוחר תפקיד אחד או יותר, וממלא טופס של דקה.','מקבל הודעת ברוך הבא עם המפגש הראשון.','רכזת המתנדבים רואה את כולם ומשבצת אותם.'],
+build:['דף שמציג תפקידי התנדבות ומה כל אחד דורש.','טופס הצטרפות של דקה.','הודעת ברוך הבא בוואטסאפ, עם המפגש הראשון.','רשימת מתנדבים לרכזת, עם שיבוץ ומעקב.'],
+p1:['דף, טופס והודעת פתיחה','רשימת מתנדבים ושיבוץ'],p2:['מעקב שעות התנדבות','אישור שעות לסטודנטים ולמלגות'],
+metrics:['כמה מתנדבים חדשים בחודש.','כמה מהם הגיעו למפגש ראשון.'],
+need:['רשימת תפקידים אמיתית, ומי מרכז את המתנדבים.','נוסח הודעת הפתיחה.'],
+q:['צריך לדווח על שעות המתנדבים, למשל למלגות?'],
+hrs:[12,16],cx:1,ph:[['אפיון',2],['דף ותוכן',6],['טופס ורשימה',4],['הודעות פתיחה',2]],
+R:[['הפקת אירועים','ערבי תרבות ומופעים'],['צילום ותוכן','לאינסטגרם ולקבוצות'],['ליווי חיילים בודדים','שיחה ועזרה בצעדים הראשונים'],['עזרה בסדנאות','קבלת משתתפים והכנת החלל']],
+init:()=>({sel:{},v:'form',list:[{n:'שחר פ.',r:'הפקת אירועים',st:1},{n:'ליאור ק.',r:'עזרה בסדנאות',st:0}]}),
+user(s){
+ const ch=this.R.filter((r,i)=>s.sel[i]).map(r=>r[0]);
+ if(s.v=='chat')return `<div class="ah" style="background:#f0f2f5">${logo(26)}<div><b>הפרדס · מתנדבים</b><small>הודעה אוטומטית</small></div>${B('again','','התחלה מחדש','back')}</div><div class="wa">
+ <div class="bub">היי ${ME.split(' ')[0]}, ברוך הבא לצוות המתנדבים של הפרדס.</div><div class="bub">בחרת: ${ch.join(', ')}.</div>
+ <div class="bub">המפגש הראשון שלך: יום ג׳ 5.1, 18:00, כורש 7.</div><div class="bub">רכזת המתנדבים תיצור איתך קשר עד סוף השבוע.</div>${s.reply?`<div class="bub me">מעולה, אגיע</div>`:B('reply','','השבה: מעולה, אגיע','bub me')}</div>`;
+ return `<div class="bd2"><div style="background:var(--c);color:#fff;border-radius:14px;padding:14px 12px"><b style="font-size:19px;line-height:1.15;display:block">בואו להתנדב בפרדס</b><small style="font-size:13px">שעתיים בשבוע, או אירוע אחד בחודש</small></div>
+ ${this.R.map(([a,b],i)=>`<button type="button" class="k row2" data-a="role" data-x="${i}" aria-pressed="${!!s.sel[i]}" style="width:100%;${s.sel[i]?'box-shadow:inset 0 0 0 2px var(--c)':''}"><span><b>${a}</b><small>${b}</small></span><span class="chk" style="border:0;padding:0;width:auto"><i class="${s.sel[i]?'on':''}">${s.sel[i]?tick(14):''}</i></span></button>`).join('')}
+ ${B('send','',ch.length?'אני רוצה להתנדב':'בחרו לפחות תפקיד אחד','wide',!ch.length)}</div>`;
+},
+staff(s){
+ return `${ah('מתנדבים','רכזת המתנדבים')}<div class="bd2"><div class="k row2"><span><small>מתנדבים פעילים</small><b style="font-size:20px">${s.list.length}</b></span><span><small>ממתינים לשיבוץ</small><b style="font-size:20px">${s.list.filter(x=>!x.st).length}</b></span></div>
+ ${s.list.map((x,i)=>`<div class="k"><div class="row2"><span class="${x.n==ME?'new':''}"><b>${x.n}${x.n==ME?' · חדש':''}</b><small>${x.r}</small></span>${x.st?`<span class="pb ok2">שובץ</span>`:B('as',i,'שיבוץ')}</div></div>`).join('')}</div>`;
+},
+act(s,a,x){
+ if(a=='role'){s.sel[x]=!s.sel[x]}
+ if(a=='send'){const ch=this.R.filter((r,i)=>s.sel[i]).map(r=>r[0]);if(!ch.length)return;s.list=s.list.filter(y=>y.n!=ME);s.list.unshift({n:ME,r:ch.join(', '),st:0});s.v='chat';s.tt='מתנדב חדש נרשם'}
+ if(a=='reply')s.reply=1;
+ if(a=='again'){s.v='form';s.sel={};s.reply=0}
+ if(a=='as'){s.list[x].st=1;s.tt=`${s.list[x].n} שובץ/ה, נשלחה הודעה`}
+}},
+/* ---------------- INSTA ---------------- */
+{id:'insta',c:'#9a6bd0',tint:'light-dark(#efe6fa,#2a1d3b)',name:'מחולל פוסטים לאינסטגרם',
+short:'כלי קטן שבו הצוות ממלא פרטים, ומקבל פוסט מוכן בצבעי הפרדס.',
+roles:['הפוסט בפיד','מסך הצוות'],hint:'בחרו תבנית והקלידו כותרת במסך הצוות. הפוסט מתעדכן תוך כדי הקלדה. "פרסום" מוסיף אותו לפיד.',
+now:['לחשבון יש 550 עוקבים ו-413 פוסטים.','בפוסטים האחרונים יש 3–4 לייקים, בלי תגובות.','כל פלאייר מעוצב אחרת, והביו מפנה לוואטסאפ.'],
+steps:['הצוות בוחר תבנית: אירוע, השבוע בפרדס או הכירו את הצוות.','ממלא כותרת, תאריך ומקום.','הפוסט נבנה לבד, בצבעים ובלוגו של הפרדס.','מורידים תמונה ומפרסמים. פוסט לוקח כמה דקות.'],
+build:['שלוש תבניות קבועות, בסגנון אחד שמזהים בפיד.','מילוי פרטים ותצוגה מיידית.','הורדה כתמונה, לאינסטגרם ולסטטוס בוואטסאפ.','קרוסלה שבועית שנבנית מהאירועים בקוינג.'],
+p1:['שלוש תבניות והורדה כתמונה','הדרכה קצרה לצוות'],p2:['משיכת אירועים אוטומטית מקוינג','תבנית לסטטוס וואטסאפ'],
+metrics:['כמה זמן לוקח להכין פוסט.','לייקים ותגובות לפוסט, לעומת היום.'],
+need:['לוגו בקובץ איכותי.','תמונות מהפעילויות.'],
+q:['מי מפרסם היום, וכמה זמן זה לוקח בשבוע?'],
+hrs:[14,20],cx:2,ph:[['מיפוי',2],['תבניות ועיצוב',6],['פיתוח המחולל',8],['הדרכה',1]],
+T:{event:{n:'אירוע',c:'#2f9e96',f:['סדנת השתלבות לשוק התעסוקה','ב׳ 28.12 · 18:30','כורש 7']},week:{n:'השבוע בפרדס',c:'#9a6bd0',f:['קורס פודקאסט','ג׳ · 17:30','ערב משחקי קופסא · 20:00']},team:{n:'הכירו את הצוות',c:'#2f86c6',f:['פנינה','רכזת חיילים משוחררים','דברו איתה בוואטסאפ']}},
+L:{event:['כותרת','מתי','איפה'],week:['אירוע ראשון','מתי','אירוע נוסף'],team:['שם','תפקיד','איך פונים']},
+init(){const f=this.T.event.f;return {tpl:'event',a:f[0],b:f[1],c:f[2],feed:[]}},
+post(s,big){const t=this.T[s.tpl];const a=esc(s.a),b=esc(s.b),c=esc(s.c);
+ const body=s.tpl=='event'?`<small style="font-size:13px;opacity:.9">הפרדס · מרכז הצעירים</small><b style="font-size:21px;line-height:1.1;margin-top:auto">${a}</b><span style="background:#fff;color:#15191b;border-radius:8px;padding:6px 8px;font-weight:700;align-self:flex-start">${b}</span><small style="font-size:13px">${c} · הרשמה בקישור בביו</small>`
+ :s.tpl=='week'?`<b style="font-size:20px">השבוע בפרדס</b><div style="background:#fff;color:#15191b;border-radius:8px;padding:7px 9px"><small style="color:#6b4b9a;font-weight:700">${b}</small><b style="display:block">${a}</b></div><div style="background:#fff;color:#15191b;border-radius:8px;padding:7px 9px"><b>${c}</b></div><small style="font-size:13px;margin-top:auto">כל האירועים בקישור בביו</small>`
+ :`<small style="font-size:13px;opacity:.9">הכירו את הצוות</small><div style="width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.3);margin-top:6px"></div><b style="font-size:22px;margin-top:auto">${a}</b><span>${b}</span><small style="font-size:13px">${c}</small>`;
+ return `<div class="post" style="background:${t.c}">${body}</div>`},
+user(s){
+ return `<div class="ah"><div style="width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #9a6bd0;display:flex;align-items:center;justify-content:center;flex:none">${logo(28)}</div><div><b>hapardes1</b><small>הפרדס · מרכז הצעירים</small></div></div><div class="bd2" style="padding:10px">${this.post(s)}
+ <small style="color:#5d6a70">${s.feed.length?'פורסם לאחרונה':'פוסטים קודמים'}</small><div class="tiles">${[...s.feed,['השבוע בפרדס','#9a6bd0'],['סדנת קריירה','#2f9e96'],['הכירו את הצוות','#2f86c6'],['מתחם עבודה פתוח','#e86b3f'],['ערב משחקי קופסא','#e0aa12'],['מלגות החודש','#5f9e2c']].slice(0,6).map(([t,c])=>`<div class="tile" style="--c:${c}">${esc(t)}</div>`).join('')}</div></div>`;
+},
+staff(s){
+ const L=this.L[s.tpl];
+ return `${ah('מחולל פוסטים','צוות המרכז')}<div class="bd2"><small style="color:#5d6a70">תבנית</small><div class="chips">${Object.entries(this.T).map(([k,t])=>B('tpl',k,t.n,'chip'+(k==s.tpl?' on':''))).join('')}</div>
+ ${['a','b','c'].map((f,i)=>`<div><label for="in-${f}">${L[i]}</label><input id="in-${f}" data-f="${f}" value="${esc(s[f])}" maxlength="40"></div>`).join('')}
+ ${B('pub','','פרסום והורדה כתמונה','wide')}</div>`;
+},
+act(s,a,x){
+ if(a=='tpl'){s.tpl=x;[s.a,s.b,s.c]=this.T[x].f}
+ if(a=='pub'){s.feed.unshift([s.a,this.T[s.tpl].c]);s.tt='התמונה מוכנה ונוספה לפיד';s.tu='פוסט חדש עלה'}
+}},
+/* ---------------- CARD ---------------- */
+{id:'card',c:'#2f86c6',tint:'light-dark(#ddeefa,#132b3c)',name:'כרטיס צעיר ומועדון הטבות',
+short:'כרטיס בטלפון לצעירי המושבה, עם הטבות בעסקים מקומיים.',
+roles:['הצעיר','העסק שסורק'],hint:'עברו בין הכרטיס להטבות. במסך העסק סרקו כרטיס בתוקף או כרטיס שפג תוקפו, ואשרו מימוש.',
+now:['זה הפרויקט הגדול ברשימה: הוא דורש גם מערכת וגם עבודה מול עסקים.','צריך לוודא שהכרטיס ניתן רק לתושבים בגילאי 18–35.'],
+steps:['צעיר נרשם ומעלה אישור תושבות.','הצוות מאשר, והכרטיס מופיע בטלפון.','בעסק מציגים את הכרטיס, והעסק סורק ומאשר.','המרכז רואה כמה הטבות מומשו ובאילו עסקים.'],
+build:['הרשמה, ואימות תושבות על ידי הצוות.','כרטיס אישי בטלפון, עם QR.','רשימת עסקים והטבות לפי קטגוריה.','סורק לעסקים שמאשר שהכרטיס בתוקף ורושם מימוש.'],
+p1:['הרשמה ואישור','כרטיס עם QR ורשימת הטבות'],p2:['סורק לעסקים ודוח מימושים','הוספה לארנק של הטלפון'],
+metrics:['כמה צעירים מחזיקים כרטיס.','כמה הטבות מומשו בחודש, ובאילו עסקים.'],
+need:['החלטה איך מאמתים תושבות ומה נשמר (הגנת פרטיות).','גיוס עסקים והטבות: זו עבודה של המרכז, ואני מכין את החומרים.','אישור המועצה לשימוש בשם ובלוגו.'],
+q:['יש כבר עסקים שהסכימו לתת הטבה?','המועצה תרצה בעתיד כרטיס לכל התושבים?'],
+hrs:[35,45],cx:3,ph:[['אפיון ומודל הטבות',6],['פיתוח',20],['חומרים לעסקים',6],['פיילוט',6],['הדרכה',2]],
+BEN:[['בית קפה במושבה','10% הנחה על כל ההזמנה','אוכל'],['סטודיו כושר','חודש ראשון בחצי מחיר','כושר'],['חנות ספרים','15% הנחה לסטודנטים','לימודים'],['מספרה','תספורת ב-60 ₪','כושר'],['פיצרייה','שתייה חינם עם מגש','אוכל'],['קולנוע אזורי','כרטיס שני ב-20 ₪','תרבות']],
+init:()=>({tab:'card',cat:'הכול',saved:46,red:12,biz:'idle'}),
+user(s){
+ const tabs=`<div class="chips">${[['card','הכרטיס'],['ben','הטבות']].map(([k,t])=>B('tab',k,t,'chip'+(k==s.tab?' on':''))).join('')}</div>`;
+ if(s.tab=='ben'){const cats=['הכול','אוכל','כושר','לימודים','תרבות'];return `${ah('הטבות','עסקים במושבה')}<div class="bd2">${tabs}<div class="chips">${cats.map(c=>B('cat',c,c,'chip'+(c==s.cat?' on':''))).join('')}</div>
+ ${this.BEN.filter(b=>s.cat=='הכול'||b[2]==s.cat).map(([a,b])=>`<div class="k"><b>${a}</b><small>${b}</small></div>`).join('')}</div>`}
+ return `${ah('הכרטיס שלי','כרטיס צעיר')}<div class="bd2">${tabs}<div style="background:var(--c);color:#fff;border-radius:16px;padding:14px;aspect-ratio:1.6;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 20px -12px rgba(0,0,0,.5);flex:none"><div class="row2"><b style="font-size:15px">כרטיס צעיר</b>${logo(30)}</div><div><b style="font-size:17px;display:block">${ME.replace(' ב.',' בן חיים')}</b><small style="font-size:13px">פרדס חנה-כרכור · בתוקף עד 12.2027</small></div></div>
+ <div class="qr">${qr(3,118)}</div><div class="k row2"><span><small>חסכת השנה</small><b>${s.saved} ₪</b></span><span><small>מימושים</small><b>${Math.round(s.saved/8)}</b></span></div></div>`;
+},
+staff(s){
+ let m;
+ if(s.biz=='ok')m=`<div class="ok">${tick()}</div><b style="font-size:17px;text-align:center">הכרטיס בתוקף</b><div class="k"><b>${ME.replace(' ב.',' בן חיים')}</b><small>בתוקף עד 12.2027</small></div><div class="k" style="background:#ddeefa"><small>ההטבה שלכם</small><b>10% הנחה על כל ההזמנה</b></div>${B('redeem','','אישור מימוש','wide')}${B('reset2','','ביטול','wide gh')}`;
+ else if(s.biz=='bad')m=`<div class="ok bad">${cross}</div><b style="font-size:17px;text-align:center">הכרטיס לא בתוקף</b><small style="text-align:center;color:#5d6a70">התוקף פג ב-11.2026. אפשר לחדש במרכז הצעירים.</small>${B('reset2','','סריקה חדשה','wide gh')}`;
+ else m=`<div style="aspect-ratio:1;border:2.5px dashed #9fb0b8;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#5d6a70;text-align:center;padding:16px;flex:none">כאן נפתחת המצלמה של הטלפון</div>${B('scanok','','סריקת כרטיס בתוקף','wide')}${B('scanbad','','סריקת כרטיס שפג תוקפו','wide gh')}`;
+ return `${ah('סורק לעסקים','בית קפה במושבה')}<div class="bd2">${m}<small style="color:#5d6a70;text-align:center;margin-top:auto">מימושים החודש בעסק: ${s.red}</small></div>`;
+},
+act(s,a,x){
+ if(a=='tab')s.tab=x;
+ if(a=='cat')s.cat=x;
+ if(a=='scanok')s.biz='ok';
+ if(a=='scanbad')s.biz='bad';
+ if(a=='reset2')s.biz='idle';
+ if(a=='redeem'){s.red++;s.saved+=8;s.biz='idle';s.tab='card';s.tt='המימוש נרשם';s.tu='מימשת הטבה בבית קפה במושבה · חסכת 8 ₪'}
+}}
+];
+
+const CX=['','נמוכה','בינונית','גבוהה'];
+const mid=p=>p.ph.reduce((a,x)=>a+x[1],0);
+const v=p=>`--c:${p.c};${p.on?`--on:${p.on};`:''}--tint:${p.tint}`;
+const dots=n=>`<span class="dots" aria-hidden="true">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`;
+const still=(p,which)=>{const s=p.init();return `<figure class="ph" style="${v(p)}">${frame(which=='t'?p.staff(s):p.user(s))}</figure>`};
+
+const el=document.getElementById('app'),nav=document.getElementById('nav');
+nav.innerHTML=`<a href="#home">סקירה</a>`+P.map(p=>`<a href="#${p.id}" style="${v(p)}"><i></i>${p.name}</a>`).join('');
+
+function home(){
+ const g=id=>P.find(x=>x.id==id);
+ return `<section class="band hero"><div class="wrap"><div>
+<h1>מה אפשר לבנות למרכז הצעירים</h1>
+<p class="lead">עברתי על דף הקוינג, על האינסטגרם ועל קבוצות הוואטסאפ של הפרדס. מכאן יצאו שבע הצעות. לכל אחת יש דף עם אב-טיפוס שאפשר ללחוץ עליו, הסבר איך זה עובד, היקף עבודה ושאלות פתוחות.</p>
+<a class="cta" href="#hub">להצעה הראשונה</a>
+<p class="by">דור קצב · דצמבר 2026</p></div>
+<div class="stage" aria-hidden="true">${still(g('card'))}${still(g('cowork'))}${still(g('qr'))}</div></div></section>
+<section class="band"><div class="wrap"><h2>מה ראיתי</h2>
+<div class="figs">
+<div class="fig"><b><span class="num">8</span></b><span class="t">קבוצות וואטסאפ. זה הערוץ הראשי, ורשימת הקבוצות קבורה בתוך דף בקוינג.</span></div>
+<div class="fig"><b><span class="num">3–4</span></b><span class="t">לייקים לפוסט באינסטגרם, בחשבון עם 550 עוקבים.</span></div>
+<div class="fig"><b><span class="num">3</span></b><span class="t">ימים בשבוע של מתחם עבודה, כשהתיאום נעשה בהודעות וואטסאפ.</span></div>
+<div class="fig"><b><span class="num">2</span></b><span class="t">מבנים, המושב 48 וכורש 7, בלי יומן הזמנות משותף.</span></div></div>
+<p class="note"><b>קוינג כבר עושה חלק מהעבודה:</b> פרסום אירועים, הרשמה ותשלום. לא נבנה את זה מחדש. כל מה שמוצע כאן מתחבר אליו, או משלים את מה שחסר בו.</p></div></section>
+<section class="band" style="padding-top:0"><div class="wrap"><h2>שבע הצעות</h2>
+<div class="grid">${P.map(p=>`<a class="pc" href="#${p.id}" style="${v(p)}"><div class="hd"><h3>${p.name}</h3></div><div class="bd"><p>${p.short}</p><div class="meta"><span>היקף <b><span class="num">${p.hrs[0]}–${p.hrs[1]}</span></b> שעות</span><span>מורכבות ${CX[p.cx]}${dots(p.cx)}</span></div></div></a>`).join('')}</div>
+<p class="note">אפשר לבנות כל הצעה בנפרד. מה שייבחר יתחבר בהמשך לאפליקציה אחת של הפרדס, עם כניסה אחת לצוות.</p></div></section>`;
+}
+
+let cur=null,st=null;
+function draw(which){
+ if(!cur)return;const u=document.getElementById('pu'),t=document.getElementById('pt');
+ if(which!='t'&&u)u.innerHTML=frame(cur.user(st),st.tu);
+ if(which!='u'&&t)t.innerHTML=frame(cur.staff(st),st.tt);
+}
+function proj(p){
+ const i=P.indexOf(p),pr=P[(i+P.length-1)%P.length],nx=P[(i+1)%P.length],tot=mid(p),mx=Math.max(...p.ph.map(x=>x[1]));
+ return `<div style="${v(p)}"><section class="band phero"><div class="wrap"><div>
+<span class="tag">הצעה ${i+1} מתוך ${P.length}</span><h1>${p.name}</h1><p class="lead">${p.short}</p>
+<div class="kp"><div><b><span class="num">${p.hrs[0]}–${p.hrs[1]}</span></b><span>שעות עבודה משוערות</span></div><div><b>${CX[p.cx]}</b><span>מורכבות ${dots(p.cx)}</span></div></div></div>
+<div id="proto"><div class="hint"><p>${p.hint}</p><button type="button" class="rst" data-a="reset">איפוס ההדגמה</button></div>
+<div class="pair"><figure class="ph"><div id="pu"></div><figcaption>${p.roles[0]}</figcaption></figure><figure class="ph"><div id="pt"></div><figcaption>${p.roles[1]}</figcaption></figure></div>
+<p class="sample">אב-טיפוס להדגמה. השמות, המספרים וההטבות לדוגמה.</p></div></div></section>
+<section class="band"><div class="wrap"><div class="sh"><h2>איך זה עובד</h2><p>המסלול מהרגע הראשון ועד שהצוות רואה נתונים.</p></div>
+<ol class="flow">${p.steps.map((x,i)=>`<li><span class="n">${i+1}</span><p>${x}</p></li>`).join('')}</ol></div></section>
+<section class="band" style="padding-top:0"><div class="wrap"><div class="sh"><h2>היום, ואחרי</h2><p>מה המצב כרגע, ומה ישתנה כשהכלי יעבוד.</p></div>
+<div class="ba"><div class="box"><span class="pill">היום</span><ul class="list now">${p.now.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+<div class="arw" aria-hidden="true">←</div>
+<div class="box after"><span class="pill">מה נבנה</span><ul class="list ck">${p.build.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></div></section>
+<section class="band" style="padding-top:0"><div class="wrap"><div class="sh"><h2>תוכנית עבודה</h2><p>מתחילים בגרסה שעובדת, ומוסיפים אחרי שרואים שימוש.</p></div>
+<div class="road"><div class="box"><span class="pill pc1">שלב 1</span><h3>מה נבנה קודם</h3><ul class="list ck">${p.p1.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+<div class="box"><span class="pill">שלב 2</span><h3>מה נוסיף אחר כך</h3><ul class="list ph2">${p.p2.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+<div class="box"><span class="pill">מדידה</span><h3>איך נדע שזה עובד</h3><ul class="list now">${p.metrics.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></div></section>
+<section class="band" style="padding-top:0"><div class="wrap"><div class="sh"><h2>היקף, ומה צריך מכם</h2></div><div class="road">
+<div class="box"><h3>היקף העבודה</h3><div class="eff">${p.ph.map(([a,h])=>`<div class="r"><span>${a}</span><span class="t"><i style="width:${h/mx*100}%"></i></span><span><span class="num">${h}</span> ש׳</span></div>`).join('')}</div><p class="total">סך הכול כ-<b class="num">${tot}</b> שעות, בטווח של <span class="num">${p.hrs[0]}–${p.hrs[1]}</span>.</p></div>
+<div class="box"><h3>מה צריך מכם</h3><ul class="list">${p.need.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+<div class="box"><h3>שאלות פתוחות</h3><div class="qs">${p.q.map(x=>`<p>${x}</p>`).join('')}</div></div></div></div></section>
+<section class="band"><div class="wrap pnav"><a href="#${pr.id}"><small>הקודמת</small><b>${pr.name}</b></a><a class="nx" href="#${nx.id}"><small>הבאה</small><b>${nx.name}</b></a></div></section></div>`;
+}
+
+el.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b||!cur||!b.closest('#proto')||b.disabled)return;
+ const a=b.dataset.a,x=b.dataset.x;st.tu=st.tt='';
+ if(a=='reset')st=cur.init();else cur.act(st,a,x);
+ draw();
+});
+el.addEventListener('input',e=>{const f=e.target.dataset&&e.target.dataset.f;if(!f||!cur)return;st[f]=e.target.value;st.tu=st.tt='';draw('u')});
+
+function route(){
+ const h=(location.hash||'#home').slice(1),p=P.find(x=>x.id==h);
+ cur=p||null;
+ if(p){st=p.init();el.innerHTML=proj(p);draw()}else el.innerHTML=home();
+ nav.querySelectorAll('a').forEach(a=>a.getAttribute('href')=='#'+(p?h:'home')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const c=nav.querySelector('[aria-current]');if(c)c.scrollIntoView({block:'nearest',inline:'center'});
+ window.scrollTo(0,0);document.title=p?p.name+' · הפרדס':'מה אפשר לבנות למרכז הצעירים';
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
