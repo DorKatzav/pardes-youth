@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>מה אפשר לבנות למרכז הצעירים</title>
-<meta name="claude:search" content="הצעת פרויקטים דיגיטליים למרכז צעירים, עם אב-טיפוס שאפשר ללחוץ עליו לכל הצעה: שני מסכי טלפון שמשפיעים זה על זה, איך זה עובד, שלבים, מדדים, היקף עבודה ושאלות פתוחות. חוברת הצעה בעברית מימין לשמאל.">
+<meta name="claude:search" content="הצעת פרויקטים דיגיטליים למרכז צעירים, עם הדמיה שאפשר ללחוץ עליה לכל הצעה: שני מסכי טלפון שמשפיעים זה על זה, איך זה עובד, שלבים, מדדים, היקף עבודה ושאלות פתוחות. חוברת הצעה בעברית מימין לשמאל.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -515,7 +515,7 @@ function home(){
  const g=id=>P.find(x=>x.id==id);
  return `<section class="band hero"><div class="wrap"><div>
 <h1>מה אפשר לבנות למרכז הצעירים</h1>
-<p class="lead">עברתי על אתר האירועים וההרשמה של המרכז (קוינג), על האינסטגרם ועל קבוצות הוואטסאפ של הפרדס. מכאן יצאו שבע הצעות. לכל אחת יש דף עם אב-טיפוס שאפשר ללחוץ עליו, הסבר איך זה עובד, היקף עבודה ושאלות פתוחות.</p>
+<p class="lead">עברתי על אתר האירועים וההרשמה של המרכז (קוינג), על האינסטגרם ועל קבוצות הוואטסאפ של הפרדס. מכאן יצאו שבע הצעות. לכל אחת יש דף עם הדמיה שאפשר ללחוץ עליה, הסבר איך זה עובד, היקף עבודה ושאלות פתוחות.</p>
 <a class="cta" href="#hub">להצעה הראשונה</a>
 <p class="by">דור קצב · דצמבר 2026</p></div>
 <div class="stage" aria-hidden="true">${still(g('card'))}${still(g('cowork'))}${still(g('qr'))}</div></div></section>
@@ -546,7 +546,7 @@ function proj(p){
 <div id="proto"><div class="hint"><p>${p.hint}</p><button type="button" class="rst" data-a="reset">איפוס ההדגמה</button></div>
 <div class="seg" role="group" aria-label="איזה מסך להציג"><button type="button" data-seg="u" aria-pressed="true">${p.roles[0]}<i>השתנה</i></button><button type="button" data-seg="t" aria-pressed="false">${p.roles[1]}<i>השתנה</i></button></div>
 <div class="pair" data-v="u"><figure class="ph" id="fu"><div id="pu"></div><figcaption>${p.roles[0]}</figcaption></figure><figure class="ph" id="ft"><div id="pt"></div><figcaption>${p.roles[1]}</figcaption></figure></div>
-<p class="sample">אב-טיפוס להדגמה. השמות, המספרים וההטבות לדוגמה.</p></div></div></section>
+<p class="sample">הדמיה בלבד. השמות, המספרים וההטבות לדוגמה.</p></div></div></section>
 <section class="band"><div class="wrap"><div class="sh"><h2>איך זה עובד</h2><p>המסלול מהרגע הראשון ועד שהצוות רואה נתונים.</p></div>
 <ol class="flow">${p.steps.map((x,i)=>`<li><span class="n">${i+1}</span><p>${x}</p></li>`).join('')}</ol></div></section>
 <section class="band" style="padding-top:0"><div class="wrap"><div class="sh"><h2>היום, ואחרי</h2><p>מה המצב כרגע, ומה ישתנה כשהכלי יעבוד.</p></div>
